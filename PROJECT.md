@@ -496,6 +496,45 @@ what made the page feel thin. It carries the working method instead — includin
 the commitment that when no lawyer is needed, that is the answer given. That is
 a promise rather than a claim, which is why no competitor copies it.
 
+## Advocato: the link is in, the badge is not — 23 Nov 2026
+
+Advocato, a lawyer directory, supplies a badge to embed. Its image was fetched
+and read before anything was changed, and it says:
+
+    מומלץ על ידי לקוחות
+    חוות דעת של לקוחות ב-Advocato
+
+**That is a client testimonial**, which is not on the Bar's closed list of
+permitted advertising, and it is the same reason this site carries no
+`aggregateRating` and quotes no reviews. In the footer it would have appeared on
+all 34 pages, including the legal documents. The founder chose a plain text link
+instead: `פרופיל ב-Advocato`, no image, no recommendation claim.
+
+**`rel="nofollow"` is deliberate and must stay.** Advocato's instructions
+explicitly ask for a followed link and state that an automated check reads the
+page HTML looking for it. A followed link given in exchange for a directory
+listing is what Google's link spam policy asks to be qualified, and the
+consequence of ignoring that lands on this domain. Their check may therefore
+report the badge as missing; that is the expected outcome, not a bug to fix.
+
+**check-ethics.py would not have caught the badge.** Its text lives inside an
+external SVG and an `alt` attribute, and the scanner reads visible text after
+tags are stripped. The guard here is the rule, not the script.
+
+## wrangler is logged into the wrong Cloudflare account
+
+`npm run deploy` now fails with `Authentication error [code: 10000]`. The cause
+is not the code: the stored OAuth token belongs to **softwiz.ops@gmail.com**
+(account `357810742c9872c756e56b3590aa9cb7`), while this site's Worker lives in
+the founder's separate account `d766b81734d1aa94adde3bd0704bff61`
+(crafter@gmail.com). Wrangler keeps **one** token for the whole machine, so
+logging in for the other project silently took this one over.
+
+Account separation is a hard constraint here, so the fix is always `wrangler
+login` into crafter@gmail.com before deploying this site - never pointing it at
+the softwiz account. Check `npx wrangler whoami` first when a deploy fails with
+an auth error and nothing in the repo changed.
+
 ## Distribution, not the site, is the lead problem — 16 Sep 2026
 
 The founder reported no traffic and asked how to get leads for the simple,
