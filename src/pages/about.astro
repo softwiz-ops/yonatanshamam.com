@@ -25,7 +25,7 @@ const schema = {
   jobTitle: 'עורך דין',
   worksFor: { '@id': `${Astro.site}#attorney` },
   knowsLanguage: FIRM.languages,
-  sameAs: [FIRM.linkedin],
+  sameAs: [FIRM.linkedin, FIRM.firmSite],
   alumniOf: FIRM.education?.map((e) => ({
     '@type': 'CollegeOrUniversity',
     name: e.institution,

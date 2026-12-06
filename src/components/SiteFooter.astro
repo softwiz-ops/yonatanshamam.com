@@ -36,6 +36,12 @@ import { CATEGORIES } from '../data/services.ts';
           <li><a href="/terms-privacy-accessibility/#privacy">מדיניות פרטיות</a></li>
           <li><a href="/terms-privacy-accessibility/#accessibility">הצהרת נגישות</a></li>
           <li><a href="/terms-privacy-accessibility/#cookies">מדיניות Cookies</a></li>
+          {/* The partnership firm. A real link for a real reader: someone who
+              lands here and needs the firm should find it in one click. It is
+              NOT an SEO move - Google discounts links between sites under the
+              same ownership - and it is not a redirect. See the note on
+              firmSite in src/data/firm.ts for why both sites stay. */}
+          <li><a href={FIRM.firmSite} rel="noopener" target="_blank">{FIRM.firmName}</a></li>
           {/* Advocato directory listing, added 23 Nov 2026.
               A LINK ONLY. The badge image Advocato supplies reads "מומלץ על ידי
               לקוחות / חוות דעת של לקוחות" - a client testimonial, which is not

@@ -496,6 +496,50 @@ what made the page feel thin. It carries the working method instead — includin
 the commitment that when no lawyer is needed, that is the answer given. That is
 a promise rather than a claim, which is why no competitor copies it.
 
+## Both sites stay. No redirects, and no cross-domain canonical — 6 Dec 2026
+
+The partnership firm is live at **www.shamamshiloh.co.il** (the apex 301s to
+www; `shamamshiloh.com` in the original brief **is not registered at all**, and
+building the redirect map against it would have pointed every rule at a domain
+that does not exist).
+
+A migration was scoped and then cancelled by the founder: **this site produces
+leads, and that outweighs consolidating rankings.** Recorded so it is not
+reopened:
+
+- **No 301s.**
+- **No cross-domain canonical.** It was recommended here earlier and then
+  withdrawn: a canonical tells Google to drop these pages from results, which is
+  exactly the channel the decision protects.
+- **Rewriting the overlapping pages was also rejected, and correctly.** Google
+  matches intent, not wording. Two pages on "מכתב התראה" from the same lawyer in
+  the same city compete even with no shared sentence, so rewording 26 pages is
+  large work that does not solve the thing it is done for.
+
+**The overlap, measured:** 140 URLs on the firm site against 34 here, and **32
+of this site's 34 share an identical slug** with it, `/terms-privacy-accessibility/`
+included. Only `/articles/demand-letter-guide/` and the noindex `/lp/demand-letter/`
+are unique. Content is rewritten rather than copied (22-39% raw word overlap,
+most of that chrome). The two sites compete for the same queries; the cost is
+accepted knowingly.
+
+**The rule that follows: new content here goes where the firm site does not
+already sit.** Do not add more overlap.
+
+What was done instead, both verified in the built output across all 34 pages:
+
+- `sameAs` on the Attorney and Person graphs now carries `FIRM.firmSite`. This
+  is the honest way to declare the relationship; unlike a link between two sites
+  under one owner, which Google discounts, it states the entity connection
+  without either page suppressing the other.
+- A plain footer link to the firm, for readers rather than for ranking.
+
+**The attribution gap behind all of this:** the founder says the site brings
+leads, and there is no analytics to say which page. The only attribution that
+exists is the campaign WhatsApp opening line on `/lp/demand-letter/`. That
+measurement is what would turn the overlap question from a judgement call into
+a decision, and it is open in `NEXT.md`.
+
 ## Advocato: the link is in, the badge is not — 23 Nov 2026
 
 Advocato, a lawyer directory, supplies a badge to embed. Its image was fetched

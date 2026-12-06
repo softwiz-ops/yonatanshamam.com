@@ -77,6 +77,26 @@ export const FIRM = {
   calendar: 'https://calendar.app.google/LU3N8tPLz71vscQ68',
   linkedin: 'https://www.linkedin.com/in/yonatan-shamam-5b1892192/',
 
+  /**
+   * The partnership firm, live since late 2026 at its own domain.
+   *
+   * BOTH SITES STAY, and this one does NOT redirect to it. Decided 6 Dec 2026:
+   * yonatanshamam.com produces leads, and that outweighs consolidating rankings.
+   * Do not add 301s and do NOT add a cross-domain canonical - a canonical would
+   * tell Google to drop these pages from results, which is precisely the channel
+   * the decision protects.
+   *
+   * 32 of this site's 34 URLs share a slug with that site, so the two compete
+   * for the same queries. That cost is accepted knowingly. The one rule going
+   * forward: NEW content here goes where that site does not already sit.
+   *
+   * sameAs is the honest way to declare the relationship. Unlike a link between
+   * two sites under the same ownership, which Google discounts, it states the
+   * entity connection without either page suppressing the other.
+   */
+  firmSite: 'https://www.shamamshiloh.co.il/',
+  firmName: 'שמם שילה ושות׳, משרד עורכי דין',
+
   address: {
     building: 'מגדלי אלון',
     street: 'יגאל אלון 94',

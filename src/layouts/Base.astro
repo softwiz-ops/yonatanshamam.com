@@ -55,13 +55,13 @@ const attorney = {
   areaServed: { '@type': 'Country', name: 'IL' },
   availableLanguage: FIRM.languages,
   openingHours: FIRM.hours.schema,
-  sameAs: [FIRM.linkedin],
+  sameAs: [FIRM.linkedin, FIRM.firmSite],
   founder: {
     '@type': 'Person',
     name: FIRM.name,
     jobTitle: 'עורך דין',
     knowsLanguage: FIRM.languages,
-    sameAs: [FIRM.linkedin],
+    sameAs: [FIRM.linkedin, FIRM.firmSite],
   },
 };
 ---
