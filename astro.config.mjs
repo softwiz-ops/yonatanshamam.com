@@ -52,7 +52,7 @@ export default defineConfig({
         // /lp/ holds noindex campaign landing pages. A sitemap listing URLs the
         // pages themselves tell Google not to index is a contradiction Search
         // Console reports as an error.
-        if (path.startsWith('/lp/')) return false;
+        if (path.startsWith('/lp/') || path === '/me/') return false;
         return !Object.keys(redirects).includes(path);
       },
     }),

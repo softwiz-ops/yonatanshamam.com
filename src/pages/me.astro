@@ -1,0 +1,182 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { FIRM } from '../data/firm.ts';
+
+/*
+ * Personal card, 7 Dec 2026.
+ *
+ * WHY IT IS NOT THE HOME PAGE. The founder asked for the home page to become
+ * this, and in the same breath to keep the site as it is because it brings
+ * leads. Those pull against each other: every one of the 34 pages links to /,
+ * it carries the positioning and the first two WhatsApp buttons, and it is
+ * most likely a large part of what produces those leads. Replacing it with
+ * four links would dismantle the thing the decision protects. So the card got
+ * its own URL and the site is untouched.
+ *
+ * It is the link for a LinkedIn bio, an email signature, a WhatsApp profile:
+ * one address that leads to every activity.
+ *
+ * SoftWiz is listed without promotional framing, which is the same line the
+ * about page holds: the Bar's rules bar advertising another business on a
+ * lawyer's site, so it is named as fact, not sold. Do not add a call to
+ * action to it, a tagline, or a claim about it.
+ *
+ * NOINDEX is deliberate. This page restates the firm's and SoftWiz's own home
+ * pages, and indexed it would be a thin page competing with both. It also
+ * keeps the site's own search footprint purely legal.
+ */
+
+const legal = FIRM.profiles.filter((p) => p.kind === 'legal');
+const other = FIRM.profiles.filter((p) => p.kind === 'other');
+const links = FIRM.profiles.filter((p) => p.kind === 'profile');
+
+const past = FIRM.previousRoles.find((r) => r.role === 'עורך דין');
+
+/* Person, not Attorney: this page is about the man, not a practice. sameAs
+   lists the profiles that identify him; affiliation states where he works.
+   The business entity never claims to be the firm - see Base.astro. */
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: FIRM.name,
+  jobTitle: 'עורך דין',
+  url: `${Astro.site}me/`,
+  knowsLanguage: FIRM.languages,
+  sameAs: FIRM.profiles.map((p) => p.url),
+  affiliation: { '@type': 'Organization', name: FIRM.firmName, url: FIRM.firmSite },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: FIRM.address.city,
+    addressCountry: FIRM.address.country,
+  },
+};
+---
+<Base
+  title="יהונתן שמם, עורך דין | כל הקישורים במקום אחד"
+  description="יהונתן שמם, עורך דין בתל אביב. משרד עורכי הדין שמם שילה ושות׳, הכתיבה המשפטית שלי, SoftWiz, והפרופילים המקצועיים. כל הקישורים והדרכים ליצור קשר במקום אחד."
+  schema={schema}
+  noindex
+>
+  <div class="wrap card">
+    <header class="top">
+      <h1>יהונתן שמם</h1>
+      <p class="role">עורך דין · {FIRM.address.city}</p>
+      <p class="bio">
+        הוסמך ב-<bdi dir="ltr">{FIRM.admittedYear}</bdi>{past && (
+          <>, לשעבר עורך דין ב{past.org} (<bdi dir="ltr">{past.from}–{past.to}</bdi>)</>
+        )}. עוסק בחוזים, בצוואות וירושה, בנדל״ן ובליווי שוטף של חברות, ובמקביל
+        עומד מאחורי SoftWiz.
+      </p>
+    </header>
+
+    <section class="group">
+      <h2>משפט</h2>
+      <ul class="links">
+        {legal.map((p) => (
+          <li>
+            <a href={p.url} rel="noopener" target="_blank">
+              <span class="txt"><b>{p.name}</b><span>{p.blurb}</span></span>
+              <Icon name="arrow-up-right" size={16} class="go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>טכנולוגיה</h2>
+      <ul class="links">
+        {other.map((p) => (
+          <li>
+            <a href={p.url} rel="noopener" target="_blank">
+              <span class="txt"><b>{p.name}</b><span>{p.blurb}</span></span>
+              <Icon name="arrow-up-right" size={16} class="go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>פרופילים</h2>
+      <ul class="links">
+        {links.map((p) => (
+          <li>
+            <a href={p.url} rel="noopener" target="_blank">
+              <span class="txt"><b>{p.name}</b><span>{p.blurb}</span></span>
+              <Icon name="arrow-up-right" size={16} class="go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="group contact">
+      <h2>יצירת קשר</h2>
+      <dl>
+        <div><dt>טלפון</dt><dd><bdi><a href={`tel:${FIRM.phone.tel}`} dir="ltr">{FIRM.phone.display}</a></bdi></dd></div>
+        <div><dt>דוא״ל</dt><dd><bdi><a href={`mailto:${FIRM.email}`} dir="ltr">{FIRM.email}</a></bdi></dd></div>
+        <div><dt>פגישה</dt><dd><a href={FIRM.calendar} rel="noopener" target="_blank">תיאום ביומן</a></dd></div>
+      </dl>
+    </section>
+
+    <p class="note">
+      האמור כאן הוא מידע כללי ואינו ייעוץ משפטי. פנייה באחד מהערוצים אינה יוצרת
+      יחסי עורך־דין לקוח.
+    </p>
+  </div>
+</Base>
+
+<style>
+  /* A card, not a page: one narrow column that reads the same on a phone and
+     on a desktop, since the link this lives behind is usually tapped. */
+  .card { max-width: 560px; padding-block: clamp(32px, 7vw, 72px) var(--s9); }
+
+  .top { padding-block-end: var(--s6); border-block-end: 1px solid var(--ink); }
+  h1 { font-size: clamp(34px, 7vw, 52px); font-weight: 200; letter-spacing: -0.03em; line-height: 1.05; }
+  .role { color: var(--muted); margin-block-start: var(--s2); }
+  .bio { color: var(--muted); font-size: var(--fs-small); line-height: 1.7; margin-block-start: var(--s5); }
+  /* A year range must not break across lines: the <bdi> keeps the digits in
+     LTR order but line wrapping can still split it, which reads as a typo. */
+  .bio :global(bdi) { white-space: nowrap; }
+
+  .group { padding-block: var(--s6); }
+  .group + .group { border-block-start: 1px solid var(--rule); }
+  .group h2 { font-size: var(--fs-caption); font-weight: 600; color: var(--muted); }
+
+  .links { margin-block-start: var(--s3); }
+  .links li + li { border-block-start: 1px solid var(--rule); }
+  /* Two grid children, never three: a bare <b>, <span> and icon in a two-track
+     grid put the title track at 0px and broke the related lists once already. */
+  .links a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s4);
+    align-items: center;
+    padding-block: var(--s4);
+    text-decoration: none;
+    transition: color .14s;
+  }
+  .txt { display: block; min-width: 0; }
+  .links b { display: block; font-weight: 600; }
+  .links .txt span { display: block; color: var(--muted); font-size: var(--fs-small); margin-block-start: 2px; }
+  .links a:hover b { color: var(--accent); }
+  .links :global(.go) { color: var(--line-control); }
+  .links a:hover :global(.go) { color: var(--accent); }
+
+  .contact dl { margin-block-start: var(--s3); font-size: var(--fs-small); }
+  .contact div { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s3); border-block-start: 1px solid var(--rule); }
+  .contact dt { color: var(--muted); }
+  .contact dd { margin: 0; }
+  .contact a { color: var(--accent); }
+
+  .note {
+    margin-block-start: var(--s6);
+    padding-block-start: var(--s5);
+    border-block-start: 1px solid var(--rule);
+    color: var(--faint);
+    font-size: var(--fs-caption);
+    line-height: 1.6;
+  }
+</style>

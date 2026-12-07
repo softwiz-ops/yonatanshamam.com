@@ -496,6 +496,44 @@ what made the page feel thin. It carries the working method instead — includin
 the commitment that when no lawyer is needed, that is the answer given. That is
 a promise rather than a claim, which is why no competitor copies it.
 
+## sameAs belongs to the person, not to the business — 7 Dec 2026
+
+The founder asked whether `sameAs` helps or harms either site's SEO. Answering
+it found a mistake made here the day before.
+
+**What `sameAs` does:** entity resolution. It tells Google which profiles are
+the same entity. It passes no link equity, it is not a backlink, it will not
+raise a ranking, and it does not suppress anything (that is `canonical`). On a
+Person it is safe and mildly useful to both sites.
+
+**The mistake:** `FIRM.firmSite` had been added to the **`Attorney`** graph's
+`sameAs` as well. `Attorney` is a LocalBusiness subtype, so that claimed this
+practice and שמם שילה are the **same business**. They are two entities at two
+addresses. Merging them is what breaks a local listing, and a Google Business
+Profile for this practice is still to be opened.
+
+Now: `Attorney.sameAs` is LinkedIn only. The firm sits on the **Person**, with
+`affiliation` as the predicate for "is at that firm" alongside `sameAs`.
+
+**The rule: a business entity never claims to be another business.**
+
+## The personal card lives at /me/, not at /
+
+Asked for as a replacement for the home page, in the same message that asked to
+keep the site because it brings leads. Those contradict: every one of the 34
+pages links to `/`, and it carries the positioning and the first two WhatsApp
+buttons. It got its own URL instead, and the site is untouched.
+
+noindex and out of the sitemap, for the same reason as `/lp/`: it restates the
+firm's and SoftWiz's own home pages, and indexed it would be a thin page
+competing with both.
+
+`FIRM.profiles` in `src/data/firm.ts` is the single source for the links, the
+footer's Advocato URL included, so the two cannot drift. **SoftWiz is named
+without promotional framing** - the Bar's rules bar advertising another business
+on a lawyer's site, which is the same line the about page already holds. Do not
+add a call to action, a tagline or a claim to it.
+
 ## Both sites stay. No redirects, and no cross-domain canonical — 6 Dec 2026
 
 The partnership firm is live at **www.shamamshiloh.co.il** (the apex 301s to

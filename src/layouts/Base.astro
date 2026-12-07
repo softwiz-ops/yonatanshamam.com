@@ -55,13 +55,20 @@ const attorney = {
   areaServed: { '@type': 'Country', name: 'IL' },
   availableLanguage: FIRM.languages,
   openingHours: FIRM.hours.schema,
-  sameAs: [FIRM.linkedin, FIRM.firmSite],
+  /* NOT FIRM.firmSite. `Attorney` is a LocalBusiness subtype, so sameAs here
+     would claim this business and שמם שילה are the same business. They are two
+     distinct entities at two addresses, and merging them in Google's eyes is
+     what breaks a local listing - which matters because a Google Business
+     Profile for this practice is still to be opened. The firm belongs on the
+     PERSON, who genuinely is at both. */
+  sameAs: [FIRM.linkedin],
   founder: {
     '@type': 'Person',
     name: FIRM.name,
     jobTitle: 'עורך דין',
     knowsLanguage: FIRM.languages,
     sameAs: [FIRM.linkedin, FIRM.firmSite],
+    affiliation: { '@type': 'Organization', name: FIRM.firmName, url: FIRM.firmSite },
   },
 };
 ---

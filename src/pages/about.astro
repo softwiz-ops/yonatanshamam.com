@@ -26,6 +26,9 @@ const schema = {
   worksFor: { '@id': `${Astro.site}#attorney` },
   knowsLanguage: FIRM.languages,
   sameAs: [FIRM.linkedin, FIRM.firmSite],
+  // affiliation is the correct predicate for "is at that firm"; sameAs alone
+  // says the profiles are the same entity, not that one works at the other.
+  affiliation: { '@type': 'Organization', name: FIRM.firmName, url: FIRM.firmSite },
   alumniOf: FIRM.education?.map((e) => ({
     '@type': 'CollegeOrUniversity',
     name: e.institution,

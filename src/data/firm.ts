@@ -97,6 +97,49 @@ export const FIRM = {
   firmSite: 'https://www.shamamshiloh.co.il/',
   firmName: 'שמם שילה ושות׳, משרד עורכי דין',
 
+  /**
+   * Every public profile and venture, in one place, for /me/ and for the
+   * Person schema's sameAs. ONE source: the footer's Advocato URL and this
+   * list must not drift apart.
+   *
+   * `kind: 'legal'` marks what belongs to the practice. SoftWiz is marked
+   * 'other' because the Bar's rules bar advertising another business on a
+   * lawyer's site; it is listed factually, without promotional framing, which
+   * is the same line the about page already holds.
+   */
+  profiles: [
+    {
+      kind: 'legal' as const,
+      name: 'שמם שילה ושות׳',
+      url: 'https://www.shamamshiloh.co.il/',
+      blurb: 'משרד עורכי הדין שבו אני שותף, לעסקים ולאנשים פרטיים.',
+    },
+    {
+      kind: 'legal' as const,
+      name: 'עו״ד יהונתן שמם',
+      url: 'https://yonatanshamam.com/',
+      blurb: 'תחומי העיסוק, המאמרים והמדריכים שכתבתי.',
+    },
+    {
+      kind: 'other' as const,
+      name: 'SoftWiz',
+      url: 'https://www.softwiz.io/',
+      blurb: 'CRM, אוטומציות ואינטגרציות לעסקים.',
+    },
+    {
+      kind: 'profile' as const,
+      name: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/yonatan-shamam-5b1892192/',
+      blurb: 'פרופיל מקצועי.',
+    },
+    {
+      kind: 'profile' as const,
+      name: 'Advocato',
+      url: 'https://advocato.co.il/lawyer/%D7%A2%D7%95%D7%A8%D7%9A-%D7%93%D7%99%D7%9F-%D7%99%D7%94%D7%95%D7%A0%D7%AA%D7%9F-%D7%A9%D7%9E%D7%9D-2/',
+      blurb: 'הפרופיל שלי באינדקס עורכי הדין.',
+    },
+  ],
+
   address: {
     building: 'מגדלי אלון',
     street: 'יגאל אלון 94',
