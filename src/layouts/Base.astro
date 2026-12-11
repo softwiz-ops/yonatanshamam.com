@@ -21,9 +21,19 @@ interface Props {
    * for the apartment pair. Also excluded from the sitemap in astro.config.mjs.
    */
   noindex?: boolean;
+  /**
+   * Drops the site header, footer and the sticky WhatsApp bar, keeping the
+   * accessibility panel, which is a legal requirement on every page.
+   *
+   * For /card/ only. A business card opened from a WhatsApp message should be
+   * the card, not a law firm's navigation wrapped around it, and the sticky bar
+   * both duplicated the card's own WhatsApp button and covered the foot of the
+   * page on a phone.
+   */
+  bare?: boolean;
 }
 
-const { title, description, schema, waMessage, waLabel, noindex = false } = Astro.props;
+const { title, description, schema, waMessage, waLabel, noindex = false, bare = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 /**
@@ -111,12 +121,12 @@ const attorney = {
 </head>
 <body>
   <a class="skip" href="#main">דילוג לתוכן</a>
-  <SiteHeader />
-  <WhatsAppBar message={waMessage} label={waLabel} />
+  {!bare && <SiteHeader />}
+  {!bare && <WhatsAppBar message={waMessage} label={waLabel} />}
   <AccessibilityPanel />
   <main id="main">
     <slot />
   </main>
-  <SiteFooter />
+  {!bare && <SiteFooter />}
 </body>
 </html>

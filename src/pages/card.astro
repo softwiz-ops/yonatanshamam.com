@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { Picture } from 'astro:assets';
+import portrait from '../assets/yonatan-portrait.jpg';
+import { FIRM, whatsappLink } from '../data/firm.ts';
+
+/*
+ * Personal card, 11 Dec 2026. REPLACES /me/, which was built on 7 Dec to the
+ * same purpose and never deployed - so there is no URL to preserve, and two
+ * near-identical personal pages would have been a mistake rather than a
+ * choice. Nothing links here from the navigation.
+ *
+ * NOINDEX, deliberately, and the founder asked to be told which way this went.
+ * The page restates the home pages of softwiz.io and shamamshiloh.co.il in a
+ * few lines each. Indexed it would be a thin page competing with both, and it
+ * would put a second yonatanshamam.com result in front of people searching the
+ * name. The page's job is to be opened from a link that was sent, not found in
+ * search, and noindex costs that nothing: Open Graph still renders in WhatsApp,
+ * which does not consult the index.
+ *
+ * THE PHOTOGRAPH IS BACK, and only at this size. It was pulled from the site on
+ * 5 Aug after five rounds because the only original is 640x800 and soft; at the
+ * 230px slot it filled then, a 2x screen needed 460px and there was no reserve.
+ * Here it is 104px, so 2x needs 208 against a 320px master. That is the whole
+ * difference. Do NOT reuse it larger without a full-resolution original.
+ *
+ * SoftWiz is named as fact. The Bar's rules bar advertising another business on
+ * a lawyer's site, and the founder has twice chosen to proceed, which is his
+ * call to make. The line stays descriptive: no claim about it, no superlative.
+ *
+ * data-track attributes are inert markup. GA4 is NOT wired - it needs a real
+ * measurement ID, a consent banner that actually gates it, and a rewrite of the
+ * privacy policy, which currently states in bold that the site sets no cookies
+ * at all. Shipping the tag against that document would make it false.
+ */
+
+const SUB = 'עו״ד, שותף בשמם שילה ושות׳ | מנכ״ל SoftWiz, CRM, אוטומציות ו-AI לעסקים';
+const WA = 'שלום, הגעתי מכרטיס הביקור';
+
+const byUrl = (u: string) => FIRM.profiles.find((p) => p.url === u);
+const softwiz = byUrl('https://www.softwiz.io/');
+const firm = byUrl(FIRM.firmSite);
+const advocato = FIRM.profiles.find((p) => p.name === 'Advocato');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: FIRM.name,
+  jobTitle: 'עורך דין',
+  url: `${Astro.site}card/`,
+  telephone: FIRM.phone.tel,
+  email: FIRM.email,
+  knowsLanguage: FIRM.languages,
+  sameAs: FIRM.profiles.map((p) => p.url),
+  affiliation: { '@type': 'Organization', name: FIRM.firmName, url: FIRM.firmSite },
+  address: { '@type': 'PostalAddress', addressLocality: FIRM.address.city, addressCountry: FIRM.address.country },
+};
+
+const actions = [
+  { id: 'whatsapp', label: 'וואטסאפ',      href: whatsappLink(WA),    icon: 'whatsapp-logo', primary: true },
+  { id: 'phone',    label: 'התקשרו',       href: `tel:${FIRM.phone.tel}`,   icon: 'phone' },
+  { id: 'email',    label: 'שלחו מייל',    href: `mailto:${FIRM.email}`,    icon: 'envelope-simple' },
+  { id: 'calendar', label: 'קביעת פגישה',  href: FIRM.calendar,             icon: 'calendar-blank' },
+];
+---
+<Base
+  title="יהונתן שמם, עו״ד | כרטיס ביקור ופרטי התקשרות"
+  description={SUB}
+  schema={schema}
+  noindex
+  bare
+>
+  <div class="wrap card">
+    <header class="top">
+      <Picture
+        class="face"
+        src={portrait}
+        formats={['avif', 'webp']}
+        quality={70}
+        widths={[104, 208, 312]}
+        sizes="104px"
+        alt={FIRM.name}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <h1>יהונתן שמם</h1>
+      <p class="sub">{SUB}</p>
+    </header>
+
+    <section class="ventures">
+      {[softwiz, firm].filter(Boolean).map((v) => (
+        <article class="venture">
+          <h2>{v!.name}</h2>
+          <p>{v!.blurb}</p>
+          <a class="btn btn-ghost" href={v!.url} rel="noopener" target="_blank"
+             data-track="venture" data-track-id={v!.name}>
+            לאתר
+            <Icon name="arrow-up-right" size={15} />
+          </a>
+        </article>
+      ))}
+    </section>
+
+    {advocato && (
+      <p class="secondary">
+        <a href={advocato.url} rel="nofollow noopener" target="_blank"
+           data-track="profile" data-track-id="advocato">הפרופיל שלי ב-Advocato</a>
+      </p>
+    )}
+
+    <section class="actions">
+      {actions.map((a) => (
+        <a class={`btn ${a.primary ? 'btn-primary' : 'btn-ghost'}`} href={a.href}
+           data-track="contact" data-track-id={a.id}>
+          <Icon name={a.icon} size={18} />
+          {a.label}
+        </a>
+      ))}
+      {/* download, not target=_blank: iOS opens the contact sheet from the
+          same tab and a new tab would be left blank behind it. */}
+      <a class="btn btn-save" href="/card.vcf" download
+         data-track="contact" data-track-id="vcard">
+        <Icon name="user-circle" size={18} />
+        שמור איש קשר
+      </a>
+    </section>
+
+    <p class="note">
+      פנייה באחד מהערוצים כאן אינה יוצרת יחסי עורך־דין לקוח.
+    </p>
+  </div>
+</Base>
+
+<style>
+  /* Phone first: one narrow column that stays narrow. This link is tapped far
+     more often than it is clicked. */
+  .card { max-width: 420px; padding-block: clamp(28px, 7vw, 56px) var(--s9); }
+
+  .top { text-align: center; }
+  .top :global(.face) {
+    display: block;
+    width: 104px;
+    height: auto;
+    margin-inline: auto;
+    border-radius: 50%;
+  }
+  h1 { font-size: clamp(28px, 7vw, 38px); font-weight: 200; letter-spacing: -0.03em; margin-block-start: var(--s4); }
+  .sub { color: var(--muted); font-size: var(--fs-small); line-height: 1.7; margin-block-start: var(--s3); }
+
+  .ventures { display: grid; gap: var(--s4); margin-block-start: var(--s7); }
+  .venture {
+    padding: var(--s5);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-md);
+  }
+  .venture h2 { font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.015em; }
+  .venture p { color: var(--muted); font-size: var(--fs-small); line-height: 1.6; margin-block-start: var(--s2); }
+  .venture .btn { display: inline-flex; align-items: center; gap: var(--s2); margin-block-start: var(--s4); }
+
+  .secondary { text-align: center; font-size: var(--fs-caption); margin-block-start: var(--s4); }
+  /* The accessibility statement promises touch targets of at least 24px. As a
+     bare inline link this measured 17px, which breaks a published commitment,
+     not just a guideline. */
+  .secondary a { display: inline-block; color: var(--muted); padding: var(--s3) var(--s4); min-height: 24px; }
+  .secondary a:hover { color: var(--accent); }
+
+  .actions { display: grid; gap: var(--s3); margin-block-start: var(--s7); }
+  .actions .btn { display: flex; align-items: center; justify-content: center; gap: var(--s2); }
+  .btn-save {
+    background: var(--ink);
+    color: #fff;
+    border: 1px solid var(--ink);
+    border-radius: var(--r-pill, 999px);
+    padding: var(--s3) var(--s5);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--fs-small);
+  }
+
+  .note {
+    margin-block-start: var(--s7);
+    padding-block-start: var(--s5);
+    border-block-start: 1px solid var(--rule);
+    color: var(--faint);
+    font-size: var(--fs-caption);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>
