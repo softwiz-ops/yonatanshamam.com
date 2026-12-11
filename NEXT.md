@@ -5,48 +5,23 @@
 
 ---
 
-## 0. חסם: wrangler מחובר לחשבון הלא נכון
+## 0. פריסה
 
-**שום דבר לא ייפרס עד שזה נפתר.**
+**נפתר ב-11 בדצמבר.** wrangler מחובר ל-`crafter@gmail.com`, וארבעת הקומיטים
+שהמתינו עלו לאוויר.
 
-```bash
-cd ~/Sites/yonatanshamam.com && npx wrangler login
-```
-
-במסך האישור לוודא שהחשבון הוא **`crafter@gmail.com`**, לא softwiz. wrangler
-מחזיק אסימון אחד למחשב כולו, אז התחברות עבור פרויקט אחר משתלטת על זה.
-
-לבדוק לפני פריסה:
+wrangler מחזיק אסימון אחד למחשב כולו, אז התחברות עבור softwiz משתלטת על זה.
+**אם פריסה נכשלת עם `Authentication error [code: 10000]` ושום דבר בקוד לא
+השתנה — זה הדבר הראשון לבדוק:**
 
 ```bash
-npx wrangler whoami
+npx wrangler whoami    # צריך crafter@gmail.com / d766b817...
+npx wrangler login     # אם לא
 ```
 
-צריך להופיע `crafter@gmail.com` / `d766b81734d1aa94adde3bd0704bff61`.
-
----
-
-## 1. לפרוס את מה שכבר מוכן
-
-שני דברים בנויים, נבדקו ולא עלו לאוויר:
-
-| מתי נבנה | מה |
-|---|---|
-| 23 בנובמבר | קישור טקסט לפרופיל Advocato בפוטר, עם `rel="nofollow"` |
-| 6 בדצמבר | קישור לאתר המשרד בפוטר, ו-`sameAs` בסכמה בכל 34 העמודים |
-
-```bash
-npm run deploy
-```
-
-ואז לאמת מול האתר החי, לא מול הקבצים:
-
-```bash
-curl -s "https://yonatanshamam.com/?cb=$$" | grep -o 'shamamshiloh[^"]*'
-curl -s "https://yonatanshamam.com/?cb=$$" | grep -c advocato
-```
-
----
+**בפרויקט הזה push לא מפרסם.** זה ההבדל מ-softwiz, שם ה-Worker בונה מ-GitHub.
+כאן הפריסה היא `npm run deploy`. שווה לשקול לחבר את הריפו ל-Cloudflare בדשבורד
+כדי שזה יתנהג כמו softwiz ולא נחזור לזה.
 
 ## 1ב. כרטיס הביקור
 
